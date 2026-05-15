@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio professionnel de Yassine Cherkaoui El Malki, développeur Full Stack et Flutter basé au Maroc." />
+  <meta name="theme-color" content="#071013" />
+  <title>Yassine Cherkaoui El Malki — Développeur Full Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #05080a;
+      --bg-soft: #081114;
+      --surface: rgba(12, 20, 24, 0.72);
+      --surface-strong: rgba(15, 25, 31, 0.92);
+      --glass: rgba(255, 255, 255, 0.055);
+      --border: rgba(168, 255, 237, 0.14);
+      --border-strong: rgba(168, 255, 237, 0.26);
+      --text: #f4fbf9;
+      --muted: #95a7a6;
+      --muted-2: #687a79;
+      --accent: #39ffd2;
+      --accent-2: #78a7ff;
+      --accent-3: #f4c86a;
+      --danger: #ff6b7a;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(57, 255, 210, 0.13), transparent 28rem),
+        radial-gradient(circle at 85% 18%, rgba(120, 167, 255, 0.16), transparent 30rem),
+        radial-gradient(circle at 48% 78%, rgba(244, 200, 106, 0.09), transparent 34rem),
+        linear-gradient(180deg, #05080a 0%, #071013 45%, #05080a 100%);
+      color: var(--text);
+      font-family: Manrope, sans-serif;
+      line-height: 1.65;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.2));
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.18'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 34rem;
+      height: 34rem;
+      left: 0;
+      top: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(57, 255, 210, 0.14), transparent 62%);
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      z-index: 1000;
+      width: min(calc(100% - 32px), var(--max));
+      transform: translateX(-50%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(5, 8, 10, 0.72);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(22px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.72rem 0.85rem 0.72rem 1.05rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(57, 255, 210, 0.42);
+      border-radius: 50%;
+      color: #06110f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px rgba(57, 255, 210, 0.08);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-text small {
+      margin-top: 0.22rem;
+      color: var(--muted);
+      font: 600 0.64rem/1 JetBrains Mono, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 0.92rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font: 700 0.76rem/1 JetBrains Mono, monospace;
+      letter-spacing: 0.04em;
+      transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.075);
+      transform: translateY(-1px);
+    }
+
+    .nav-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 42px;
+      padding: 0 1rem;
+      border-radius: 999px;
+      color: #06110f;
+      background: var(--accent);
+      font: 800 0.78rem/1 JetBrains Mono, monospace;
+      box-shadow: 0 10px 30px rgba(57, 255, 210, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-action:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(57, 255, 210, 0.28);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: auto;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: relative;
+    }
+
+    .menu-toggle span::before { top: -7px; }
+    .menu-toggle span::after { top: 5px; }
+
+    body.menu-open .menu-toggle span { transform: rotate(45deg); }
+    body.menu-open .menu-toggle span::before { transform: translateY(7px) rotate(90deg); }
+    body.menu-open .menu-toggle span::after { opacity: 0; }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin-inline: auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5.5rem);
+      min-height: 100vh;
+      padding: 9.5rem 0 5.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: fit-content;
+      margin-bottom: 1.35rem;
+      padding: 0.52rem 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(57, 255, 210, 0.055);
+      font: 700 0.72rem/1 JetBrains Mono, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(57, 255, 210, 0.7);
+      animation: ping 1.8s infinite;
+    }
+
+    .hero h1 {
+      max-width: 860px;
+      font-family: Syne, sans-serif;
+      font-size: clamp(3.2rem, 8.2vw, 7.8rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.075em;
+    }
+
+    .hero h1 span {
+      display: inline-block;
+      color: transparent;
+      background: linear-gradient(115deg, var(--accent), #ffffff 44%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      margin-top: 1.55rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.18rem);
+    }
+
+    .hero-description strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2.2rem;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 52px;
+      padding: 0 1.25rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.045);
+      font: 800 0.82rem/1 JetBrains Mono, monospace;
+      letter-spacing: 0.02em;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      transform: translateX(-110%);
+      transition: transform 0.55s ease;
+    }
+
+    .btn:hover::before { transform: translateX(110%); }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      color: #06110f;
+      background: var(--accent);
+      box-shadow: 0 16px 38px rgba(57, 255, 210, 0.2);
+    }
+
+    .btn-primary:hover { background: #ffffff; }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 690px;
+      margin-top: 2.35rem;
+    }
+
+    .meta-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+    }
+
+    .meta-card b {
+      display: block;
+      color: var(--text);
+      font-family: Syne, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .meta-card span {
+      display: block;
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font: 700 0.68rem/1.35 JetBrains Mono, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .portrait-card {
+      position: relative;
+      isolation: isolate;
+      max-width: 390px;
+      justify-self: end;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius-lg) + 10px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025));
+      box-shadow: var(--shadow);
+    }
+
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(57, 255, 210, 0.45), transparent 36%, rgba(120, 167, 255, 0.34));
+      opacity: 0.72;
+      filter: blur(26px);
+    }
+
+    .portrait-frame {
+      position: relative;
+      overflow: hidden;
+      min-height: 455px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(57, 255, 210, 0.13), rgba(120, 167, 255, 0.08)),
+        radial-gradient(circle at 70% 8%, rgba(255, 255, 255, 0.16), transparent 11rem),
+        #0b1518;
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 455px;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(1.05) contrast(1.03);
+      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .portrait-card:hover img { transform: scale(1.035); }
+
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      height: 455px;
+      place-items: center;
+      color: var(--accent);
+      font-family: Syne, sans-serif;
+      font-size: 4.6rem;
+      font-weight: 800;
+      letter-spacing: -0.08em;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      max-width: 260px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      background: rgba(5, 8, 10, 0.68);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+    }
+
+    .portrait-badge strong {
+      display: block;
+      font-family: Syne, sans-serif;
+      line-height: 1.1;
+    }
+
+    .portrait-badge span {
+      display: block;
+      margin-top: 0.42rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .floating-chip {
+      position: absolute;
+      left: -20px;
+      top: 42px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(5, 8, 10, 0.76);
+      backdrop-filter: blur(18px);
+      font: 800 0.72rem/1 JetBrains Mono, monospace;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .section {
+      padding: 6.8rem 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.5fr);
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 2.3rem;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+      color: var(--accent);
+      font: 800 0.76rem/1 JetBrains Mono, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h2 {
+      font-family: Syne, sans-serif;
+      font-size: clamp(2rem, 4.8vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.48fr);
+      gap: 1rem;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(18px);
+    }
+
+    .about-panel {
+      padding: clamp(1.4rem, 4vw, 2.2rem);
+    }
+
+    .about-panel p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .about-panel p + p { margin-top: 1rem; }
+
+    .highlight-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.55rem;
+    }
+
+    .highlight {
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .highlight span {
+      color: var(--accent);
+      font: 800 0.75rem/1 JetBrains Mono, monospace;
+      text-transform: uppercase;
+    }
+
+    .highlight p {
+      margin-top: 0.45rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .availability-panel {
+      padding: 1.35rem;
+    }
+
+    .availability-panel h3,
+    .skill-card h3,
+    .project-card h3 {
+      font-family: Syne, sans-serif;
+      letter-spacing: -0.035em;
+    }
+
+    .availability-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      list-style: none;
+    }
+
+    .availability-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .availability-list svg {
+      flex: 0 0 auto;
+      margin-top: 0.2rem;
+      color: var(--accent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+      padding: 1.25rem;
+      min-height: 205px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.032));
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .skill-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -55px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(57, 255, 210, 0.13), transparent 68%);
+      transition: transform 0.35s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .skill-card:hover::after { transform: scale(1.25); }
+
+    .skill-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 1rem;
+      place-items: center;
+      border-radius: 14px;
+      color: #06110f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font: 900 1rem/1 JetBrains Mono, monospace;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 29px;
+      padding: 0 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      font: 700 0.74rem/1 JetBrains Mono, monospace;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 310px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.026)),
+        rgba(8, 17, 20, 0.82);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+      transition: transform 0.34s ease, border-color 0.34s ease, box-shadow 0.34s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 0%), rgba(57, 255, 210, 0.18), transparent 19rem);
+      transition: opacity 0.28s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--border-strong);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.31);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-top {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem 0;
+    }
+
+    .project-icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 1.45rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      min-height: 38px;
+      padding: 0 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      font: 800 0.72rem/1 JetBrains Mono, monospace;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      background: rgba(57, 255, 210, 0.06);
+    }
+
+    .project-body {
+      position: relative;
+      flex: 1;
+      padding: 1.25rem;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.75rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      line-height: 1.05;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .project-footer {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0 1.25rem 1.25rem;
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 32px;
+      padding: 0 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      font: 700 0.72rem/1 JetBrains Mono, monospace;
+    }
+
+    .tech-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot, var(--accent));
+    }
+
+    .featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(280px, 0.52fr);
+      min-height: 360px;
+    }
+
+    .featured .project-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.8rem;
+    }
+
+    .featured .project-top {
+      padding: 1.8rem 1.8rem 0;
+    }
+
+    .project-preview {
+      position: relative;
+      min-height: 100%;
+      border-left: 1px solid var(--border);
+      background:
+        linear-gradient(160deg, rgba(57, 255, 210, 0.11), transparent 46%),
+        radial-gradient(circle at 78% 18%, rgba(120, 167, 255, 0.25), transparent 16rem);
+      overflow: hidden;
+    }
+
+    .phone-mockup {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 182px;
+      height: 320px;
+      transform: translate(-50%, -50%) rotate(7deg);
+      border: 10px solid rgba(245, 251, 249, 0.88);
+      border-radius: 34px;
+      background: #071013;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
+      animation: phoneFloat 5s ease-in-out infinite;
+    }
+
+    .phone-mockup::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 54px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .phone-screen {
+      position: absolute;
+      inset: 18px 10px 10px;
+      overflow: hidden;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 70% 18%, rgba(57, 255, 210, 0.32), transparent 4.8rem),
+        linear-gradient(180deg, #0e1d22, #091014);
+    }
+
+    .screen-card {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 55px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .screen-card:nth-child(1) { top: 54px; }
+    .screen-card:nth-child(2) { top: 122px; width: 72%; }
+    .screen-card:nth-child(3) { top: 190px; }
+
+    .screen-button {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .contact-shell {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.55fr);
+      gap: 1.3rem;
+      padding: clamp(1.35rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius-lg) + 6px);
+      background:
+        linear-gradient(135deg, rgba(57, 255, 210, 0.11), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03));
+      box-shadow: var(--shadow);
+    }
+
+    .contact-shell::before {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120, 167, 255, 0.2), transparent 68%);
+    }
+
+    .contact-shell h2 {
+      max-width: 760px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-shell p {
+      max-width: 640px;
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+
+    .contact-card {
+      position: relative;
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(5, 8, 10, 0.38);
+      backdrop-filter: blur(18px);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 1rem;
+      font-family: Syne, sans-serif;
+      letter-spacing: -0.035em;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-line strong {
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .contact-line a {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 2rem 0 2.6rem;
+      color: var(--muted-2);
+      font: 700 0.76rem/1.5 JetBrains Mono, monospace;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s ease, transform 0.72s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes ping {
+      0% { box-shadow: 0 0 0 0 rgba(57, 255, 210, 0.55); }
+      70% { box-shadow: 0 0 0 11px rgba(57, 255, 210, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(57, 255, 210, 0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translate(-50%, -50%) rotate(7deg); }
+      50% { transform: translate(-50%, calc(-50% - 12px)) rotate(4deg); }
+    }
+
+    @media (max-width: 980px) {
+      .topbar { top: 12px; border-radius: 24px; }
+      .nav-links,
+      .nav-action { display: none; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+
+      body.menu-open .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 8px);
+        display: grid;
+        padding: 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background: rgba(5, 8, 10, 0.94);
+        backdrop-filter: blur(22px);
+      }
+
+      body.menu-open .nav-links a {
+        justify-content: center;
+        min-height: 46px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 8.6rem;
+      }
+
+      .portrait-card {
+        order: -1;
+        justify-self: start;
+        width: min(100%, 420px);
+      }
+
+      .section-head,
+      .about-grid,
+      .contact-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .featured,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured { grid-column: auto; }
+      .project-preview { min-height: 320px; border-left: 0; border-top: 1px solid var(--border); }
+    }
+
+    @media (max-width: 640px) {
+      .brand-text small { display: none; }
+      .hero h1 { font-size: clamp(3rem, 18vw, 4.6rem); }
+      .hero-meta,
+      .highlight-row,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-frame,
+      .portrait-frame img,
+      .photo-fallback {
+        min-height: 390px;
+        height: 390px;
+      }
+
+      .floating-chip {
+        left: 14px;
+        top: 18px;
+      }
+
+      .section { padding: 4.8rem 0; }
+      .project-card { min-height: auto; }
+      .contact-line { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar" aria-label="Navigation principale">
+    <nav class="nav-inner">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+        <span class="brand-mark">YC</span>
+        <span class="brand-text">Yassine<span><small>Full Stack Developer</small></span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="nav-action" href="tel:+212615430414" aria-label="Appeler Yassine">Téléphone</a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navLinks" aria-expanded="false"><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="accueil">
+      <div class="hero-content">
+        <div class="eyebrow reveal"><span class="status-dot"></span>Disponible pour de nouvelles opportunités</div>
+        <h1 class="reveal" style="--delay: 0.08s">Yassine <span>Cherkaoui</span> El Malki</h1>
+        <p class="hero-description reveal" style="--delay: 0.16s">
+          Développeur <strong>Full Stack</strong> orienté produit, je conçois des interfaces modernes, des applications web performantes et des solutions mobiles avec Flutter. Mon objectif : transformer une idée en expérience claire, rapide et professionnelle.
+        </p>
+
+        <div class="hero-actions reveal" style="--delay: 0.24s">
+          <a class="btn btn-primary" href="#projets" aria-label="Voir les projets de Yassine">
+            Voir mes projets
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/Yassine-cherkaoui-elmalki" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/yassine-cherkaoui-el-malki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+
+        <div class="hero-meta reveal" style="--delay: 0.32s" aria-label="Résumé professionnel">
+          <div class="meta-card"><b>4+</b><span>Projets réalisés</span></div>
+          <div class="meta-card"><b>Web</b><span>Frontend & Backend</span></div>
+          <div class="meta-card"><b>Mobile</b><span>Flutter & Dart</span></div>
+        </div>
+      </div>
+
+      <aside class="portrait-card reveal" style="--delay: 0.18s" aria-label="Photo professionnelle">
+        <div class="floating-chip">Maroc · Open to work</div>
+        <div class="portrait-frame">
+          <img src="yassinepro.png" alt="Photo de Yassine Cherkaoui El Malki" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="photo-fallback" aria-hidden="true">YCM</div>
+          <div class="portrait-badge">
+            <strong>Développeur Full Stack</strong>
+            <span>Interfaces web, applications PHP, bases de données et expériences mobiles.</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section container" id="profil">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Profil</div>
+          <h2>Un développeur sérieux, curieux et orienté résultat.</h2>
+        </div>
+        <p class="section-copy">Je construis des solutions simples à utiliser, propres dans leur structure et prêtes à évoluer.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="panel about-panel reveal">
+          <p>
+            Je m'intéresse à tout le cycle de création d'une application : structure de l'interface, logique métier, intégration avec une base de données, optimisation et expérience utilisateur.
+          </p>
+          <p>
+            Mes projets montrent une progression constante sur le web et le mobile, avec une attention particulière portée au design, à la lisibilité du code et à la qualité finale.
+          </p>
+
+          <div class="highlight-row">
+            <div class="highlight"><span>Design</span><p>Interfaces modernes, responsives et soignées.</p></div>
+            <div class="highlight"><span>Code</span><p>Structure claire, composants réutilisables et logique maintenable.</p></div>
+            <div class="highlight"><span>Produit</span><p>Fonctionnalités utiles, parcours simples et expérience fluide.</p></div>
+          </div>
+        </article>
+
+        <aside class="panel availability-panel reveal" style="--delay: 0.1s">
+          <h3>Ce que je peux apporter</h3>
+          <ul class="availability-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Création de sites web modernes et responsives.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Développement d'applications avec backend PHP et MySQL.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Développement mobile avec Flutter et Dart.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="competences">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Compétences</div>
+          <h2>Une stack complète pour créer des applications concrètes.</h2>
+        </div>
+        <p class="section-copy">Technologies web, mobile, backend et outils de développement utilisés dans mes projets.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-icon">FE</div><h3>Frontend</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span></div></article>
+        <article class="skill-card reveal" style="--delay: 0.06s"><div class="skill-icon">BE</div><h3>Backend</h3><div class="tags"><span class="tag">PHP</span><span class="tag">Node.js</span><span class="tag">REST API</span></div></article>
+        <article class="skill-card reveal" style="--delay: 0.12s"><div class="skill-icon">DB</div><h3>Base de données</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Modélisation</span></div></article>
+        <article class="skill-card reveal" style="--delay: 0.18s"><div class="skill-icon">MB</div><h3>Mobile</h3><div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">UI Mobile</span></div></article>
+        <article class="skill-card reveal" style="--delay: 0.24s"><div class="skill-icon">DV</div><h3>Outils</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Docker</span></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="projets">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Projets</div>
+          <h2>Des réalisations web et mobile présentées avec clarté.</h2>
+        </div>
+        <p class="section-copy">Chaque projet reflète une compétence : design d'interface, backend, intégration ou développement mobile.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card featured reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">🛒</div>
+              <a class="project-link" href="https://github.com/Yassine-cherkaoui-elmalki/ecomerce_flutter" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+            </div>
+            <div class="project-body">
+              <h3>E-commerce Flutter</h3>
+              <p>Application mobile e-commerce développée avec Flutter et Dart. Le projet met en avant une interface mobile moderne, une navigation claire et une structure prête pour l'intégration d'un catalogue, d'un panier et d'un espace de commande.</p>
+            </div>
+            <div class="project-footer">
+              <span class="tech-pill" style="--dot:#43d9fd">Flutter</span>
+              <span class="tech-pill" style="--dot:#0175c2">Dart</span>
+              <span class="tech-pill" style="--dot:#4f5d95">PHP</span>
+              <span class="tech-pill" style="--dot:#f29111">MySQL</span>
+            </div>
+          </div>
+          <div class="project-preview" aria-hidden="true">
+            <div class="phone-mockup"><div class="phone-screen"><div class="screen-card"></div><div class="screen-card"></div><div class="screen-card"></div><div class="screen-button"></div></div></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top"><div class="project-icon">☕</div><a class="project-link" href="https://github.com/Yassine-cherkaoui-elmalki/coffee" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+          <div class="project-body"><h3>Coffee</h3><p>Site vitrine dédié à l'univers du café, avec une interface élégante, une mise en page claire et une présentation visuelle des produits.</p></div>
+          <div class="project-footer"><span class="tech-pill" style="--dot:#e34c26">HTML</span><span class="tech-pill" style="--dot:#264de4">CSS</span></div>
+        </article>
+
+        <article class="project-card reveal" style="--delay: 0.06s">
+          <div class="project-top"><div class="project-icon">🍽️</div><a class="project-link" href="https://github.com/Yassine-cherkaoui-elmalki/Foodwebsite" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+          <div class="project-body"><h3>Food Website</h3><p>Application web de restauration avec backend PHP, pensée pour présenter des menus et gérer du contenu dynamique avec une base de données.</p></div>
+          <div class="project-footer"><span class="tech-pill" style="--dot:#4f5d95">PHP</span><span class="tech-pill" style="--dot:#e34c26">HTML</span><span class="tech-pill" style="--dot:#f29111">MySQL</span></div>
+        </article>
+
+        <article class="project-card reveal" style="--delay: 0.12s">
+          <div class="project-top"><div class="project-icon">🫖</div><a class="project-link" href="https://github.com/Yassine-cherkaoui-elmalki/coffearoma" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+          <div class="project-body"><h3>CoffeeAroma</h3><p>Expérience web autour du café, axée sur l'ambiance visuelle, les couleurs, la composition et la présentation des saveurs.</p></div>
+          <div class="project-footer"><span class="tech-pill" style="--dot:#e34c26">HTML</span><span class="tech-pill" style="--dot:#264de4">CSS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="contact-shell reveal">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2>Discutons de votre prochain projet.</h2>
+          <p>Je suis disponible pour une opportunité professionnelle, un projet freelance ou une collaboration technique. Contactez-moi directement par téléphone ou via mes profils professionnels.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:+212615430414">Appeler maintenant</a>
+            <a class="btn" href="https://wa.me/212615430414" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn" href="https://www.linkedin.com/in/yassine-cherkaoui-el-malki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <aside class="contact-card">
+          <h3>Coordonnées</h3>
+          <div class="contact-line"><strong>Téléphone</strong><a href="tel:+212615430414">+212 615 430 414</a></div>
+          <div class="contact-line"><strong>GitHub</strong><a href="https://github.com/Yassine-cherkaoui-elmalki" target="_blank" rel="noopener noreferrer">Yassine-cherkaoui-elmalki</a></div>
+          <div class="contact-line"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/yassine-cherkaoui-el-malki/" target="_blank" rel="noopener noreferrer">Profil professionnel</a></div>
+          <div class="contact-line"><strong>Localisation</strong><span>Maroc</span></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    © 2026 Yassine Cherkaoui El Malki · Développeur Full Stack · Portfolio professionnel
+  </footer>
+
+  <script>
+    const body = document.body;
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const revealItems = document.querySelectorAll('.reveal');
+    const sections = document.querySelectorAll('main section[id]');
+    const glow = document.querySelector('.cursor-glow');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = body.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+
+    sections.forEach((section) => activeObserver.observe(section));
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${event.clientY - rect.top}px`);
+      });
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!glow) return;
+      glow.style.opacity = '1';
+      glow.style.left = `${event.clientX}px`;
+      glow.style.top = `${event.clientY}px`;
+    }, { passive: true });
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"75291395feba4690880e1012658beac0","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
